@@ -1,0 +1,28 @@
+# 构建中间产物与生成的二进制内核（二进制仅随 GitHub Release 分发，不入源码库）
+build/
+release/
+dist/
+
+# 烧录卡内核、固件更新包、游戏 ROM 与玩家存档一律不入库
+*.dat
+*.gb
+*.gbc
+*.sav
+
+# SDCC / GBDK 编译中间文件
+*.o
+*.rel
+*.ihx
+*.lk
+*.map
+*.sym
+*.noi
+*.lst
+*.cdb
+*.asm
+
+# 本地工具链与 Python 缓存
+tools/gbdk-2020-4.5.0/
+__pycache__/
+*.pyc
+.DS_Store
