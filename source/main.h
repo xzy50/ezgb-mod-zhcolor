@@ -40,7 +40,7 @@ typedef INT8 BOOL;
 
 #define Num_perBank 32
 
-/* Rows per screen. Scheme 4 Variant A (zh) displays 8 spacious icon rows inside
+/* Rows per screen. The Chinese CGB UI (zh) displays 8 spacious icon rows inside
    the rounded left window (y = 4..123, above the y=128..141 mist-teal SD bar). */
 #ifdef LANG_ZH
 #define LIST_ROWS   8

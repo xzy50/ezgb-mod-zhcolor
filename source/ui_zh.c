@@ -1,7 +1,7 @@
 /* ============================================================================
-   ui_zh.c  -  Fusion Pixel (12px & 10px) + Finalized Scheme 4 v5 CGB UI Engine
-   - Variant 2 (改款二) 27px right tabs (+1px wider, +1px 3px gap, fixed x=126 seam)
-   - Square 12x12 icons (Folder, True-Circle Clock, 8-Tooth Equal-Spacing Gear B)
+   ui_zh.c  -  Fusion Pixel (12px & 10px) + CGB Default Theme UI Engine
+   - Elongated 27px right sidebar tabs (3px vertical gap, active x=126 seam)
+   - Square 12x12 icons (Folder, True-Circle Clock, 8-Tooth Equal-Spacing Gear)
    - Horizontal SD card (12x8 at y=131..138) + 9x9 linked bottom-bar icons
    - 5-row System Version Info support & Real-GBC Mode-0/1 hardware-safe VRAM writes
    ========================================================================== */
@@ -1026,7 +1026,7 @@ void s4_sub_commit(UINT8 mode_rows, UINT8 cur_x, UINT8 cur_y, UINT8 ax, UINT8 bx
 }
 
 /* ============================================================================
-   4. Finalized Scheme 4 v5 Shell, 27px Zero-Flicker Tabs & Horizontal SD Bar
+   4. CGB Default Theme Shell, 27px Right Sidebar Tabs & Horizontal SD Bar
    ========================================================================== */
 
 UINT8 s4_row_y(UINT8 row) __banked

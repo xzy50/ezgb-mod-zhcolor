@@ -1,4 +1,4 @@
-/* Generated assets for finalized Scheme 4 v5 (Bank 2, co-located with ui_zh.c!) */
+/* Generated CGB Default Theme graphics assets (Bank 2, co-located with ui_zh.c) */
 #include <gb/gb.h>
 #include "s4_assets.h"
 #pragma bank 2

@@ -107,7 +107,7 @@ static char *put2(char *p, UINT8 v)
 /* Is name this game's save (returns 1) or one of its backups (2, with its
    stamp in *s)? Strict: <base>, any case; then ".sav", or a space, the time
    with every field in range, optionally " (n)" with n from 2 to 250, and
-   ".sav". So "Tetris DX.sav" is not a backup of Tetris. */
+   ".sav". So "SpaceGame DX.sav" is not a backup of SpaceGame. */
 static UINT8 match(const char *name, stamp_t *s)
 {
 	const char *p;

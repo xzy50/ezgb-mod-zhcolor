@@ -27,7 +27,7 @@
                                6x12 one in the same layout. SLIM, the 0918
                                mod's third, is 12 here and stays SLIM in
                                the file
-     FLAUNCH=/Pokemon/Red.gb   the game to start at power-on, off when the
+     FLAUNCH=/Games/Demo.gb    the game to start at power-on, off when the
                                value starts with #
 
    Both live on the coin cell otherwise, and a dead cell loses them. Lines

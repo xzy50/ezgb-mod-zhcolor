@@ -774,8 +774,8 @@ _s4_blast_wide15::
 	RET
 
 ; ============================================================================
-;  _s4_blast_tab26: Zero-flicker in-place 29-scanline right sidebar tab blaster!
-;  (Variant 2: 27px tall tab + 2px bottom shadow = 29 scanlines)
+;  _s4_blast_tab26: High-speed in-place 29-scanline right sidebar tab updater
+;  (27px tall tab + 2px bottom shadow = 29 scanlines)
 ; ============================================================================
 _s4_blast_tab26::
 	PUSH	BC

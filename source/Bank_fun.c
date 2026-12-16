@@ -1266,7 +1266,7 @@ UINT8 LoadSAVE2SRAM(TCHAR *pfilename,UINT32 filesize)__banked
 		/* 8 bytes = "/SAVER/" (7 chars) + '\0'. It used to be 30, which read past the end;
 		   then 7, which no longer overflowed but dropped the terminator, so mystrcat_n
 		   appended to the leftover name in currentpath_temp and produced duplicate names
-		   such as "xxx.savLegend of Zelda.sav". */
+		   such as "xxx.savAdventure.sav". */
 		memcpy(currentpath_temp,"/SAVER/",8);
 		if(mystrcat_n(currentpath_temp,pfilename,MAX_path_len))
 		{

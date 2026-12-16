@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Generate Fusion Pixel Font (12px & 10px) and finalized Scheme 4 v5
-graphics assets for EZ-Flash Junior mod-1.06 (LANG=zh):
-- Variant 2 (改款二) elongated 27px right tabs (+1px wider: xr=156/154, +1px 3px gap,
-  fixed bottom-left active seam at x=126 across 29 scanlines)
+Generate Fusion Pixel Font (12px & 10px) and CGB Default Theme
+graphics assets for EZ-Flash Junior ezgb-mod-zhcolor (LANG=zh):
+- Elongated 27px right sidebar tabs (xr=156/154, 3px vertical gap,
+  active seam at x=126 across 29 scanlines)
 - Crisp 12x12 square tab icons (1px gap to top border & 1px gap to 10px label):
   * 12x12 Warm-Gold Folder
   * 12x12 True-Circle (正圆) Teal Clock
-  * 12x12 True-Circle 8-Tooth 45-deg Equal-Spacing Violet Gear (齿轮款 B)
+  * 12x12 True-Circle 8-Tooth 45-deg Equal-Spacing Violet Gear
 - Horizontal Standard SD Card (12x8 at y=131..138, 2px clear from top & bottom borders)
   + Redrawn linked bottom-bar mini icons (10x8 Folder, 9x9 True-Circle Clock,
     9x9 8-Tooth Equal-Spacing Mini Gear, 9x9 Mini Cart)
@@ -16,7 +16,7 @@ graphics assets for EZ-Flash Junior mod-1.06 (LANG=zh):
 """
 import os
 
-FDIR = os.path.expanduser("~/tools/fusion-pixel-font")
+FDIR = os.environ.get("FUSION_FONT_DIR", os.path.expanduser("~/tools/fusion-pixel-font"))
 BDF_12 = os.path.join(FDIR, "fusion-pixel-12px-monospaced-zh_hans.bdf")
 BDF_10 = os.path.join(FDIR, "fusion-pixel-10px-monospaced-zh_hans.bdf")
 
@@ -365,8 +365,8 @@ def main():
         asc10_bytes.extend(rows8)
 
     ui10_chars = set(
-        "卡文件最近设置打开切换菜单确定返回选游戏阅读文档存档管理共项页空无记录目录状态系统版本保存取消星标快启时钟"
-        "角色扮演动作冒险射击格斗体育益智策略音乐桌面赛车模拟合集汉化经典全集中文日版美版欧版口袋妖怪宝可梦马力欧塞尔达恶魔城卡比勇者"
+        "版扮保宝本比标菜策车城存达打袋单档典定动斗读恶尔返格共怪管汉合化换回击集记件角近经卡开可空口快乐理力录略"
+        "马冒美梦面模魔目拟欧启切取全确日塞赛色射设时态体统文无系戏险项消星选演妖页益音勇游育阅者置智中钟状桌最作"
     )
     hz10_raw = []
     for ch in ui10_chars:
@@ -380,7 +380,7 @@ def main():
             hz10_raw.append(((gb[0] << 8) | gb[1], gb[0], gb[1], ch, b20))
     hz10_raw.sort(key=lambda t: t[0])
 
-    # 4. Finalized v5 Palettes (Variant 2 + Gear Option B + Colored 3D Pill Shadows)
+    # 4. CGB Default Theme Palettes (8 BG + 8 OBJ RGB555 Palettes)
     outer_bg       = rgb555_word(232, 230, 224)
     shadow_g       = rgb555_word(192, 190, 182)
     panel_w        = rgb555_word(253, 251, 246)
@@ -419,7 +419,7 @@ def main():
         [0, rgb555_word(252, 236, 180), rgb555_word(224, 176, 92), rgb555_word(104, 72, 28)],
         # OBP 2: 3D True-Circle Teal Clock (12x12 Right Tab & 9x9 Recent/Clock Bottom Bar Icon)
         [0, rgb555_word(250, 253, 253), rgb555_word(92, 170, 188), rgb555_word(36, 92, 108)],
-        # OBP 3: Crisp 8-Tooth Equal-Spacing Violet Gear B (12x12 Right Tab & 9x9 Settings Bar Icon)
+        # OBP 3: Crisp 8-Tooth Equal-Spacing Violet Gear (12x12 Right Tab & 9x9 Settings Bar Icon)
         [0, rgb555_word(236, 220, 254), rgb555_word(156, 126, 200), rgb555_word(80, 54, 114)],
         # OBP 4: Coral-Red [A] Keycap Pill
         [0, white, rgb555_word(200, 76, 84), rgb555_word(132, 42, 48)],
@@ -443,7 +443,7 @@ def main():
         "23....",
     ]
 
-    # 12x12 Full Square Tab Icons (Variant 2 + Gear Option B!)
+    # 12x12 Full Square Tab Icons (Folder, Clock, 8-Tooth Gear)
     ICON_TAB_FOLDER_2BPP = [
         ".33333......",
         "3111113.....",
@@ -475,7 +475,7 @@ def main():
         "....3333....",
     ]
 
-    # 12x12 True-Circle 8-Tooth 45-deg Equal-Spacing Gear (齿轮款 B!)
+    # 12x12 True-Circle 8-Tooth 45-deg Equal-Spacing Violet Gear
     ICON_TAB_GEAR6_2BPP = [
         "....3333....",
         ".33.3113.33.",
@@ -491,7 +491,7 @@ def main():
         "....3333....",
     ]
 
-    # 12x8 Horizontal Standard SD Card with top-right 45-deg chamfer & gold pins (Variant 2)
+    # 12x8 Horizontal Standard SD Card with top-right 45-deg chamfer & gold pins
     SPR_SD_CARD = [
         ".333333333..",
         "32222222123.",
@@ -528,7 +528,7 @@ def main():
         "...333...",
     ]
 
-    # 9x9 True-Circle 8-Tooth Equal-Spacing Linked Mini Gear (齿轮款 B!)
+    # 9x9 True-Circle 8-Tooth Equal-Spacing Linked Mini Gear
     SPR_MINI_GEAR = [
         "...333...",
         ".3.313.3.",
@@ -740,7 +740,7 @@ def main():
         return "\n".join(out)
 
     c_lines = [
-        "/* Generated assets for finalized Scheme 4 v5 (Bank 2, co-located with ui_zh.c!) */",
+        "/* Generated CGB Default Theme graphics assets (Bank 2, co-located with ui_zh.c) */",
         "#include <gb/gb.h>",
         "#include \"s4_assets.h\"",
         "#pragma bank 2",
@@ -783,7 +783,7 @@ def main():
         f.write("\n".join(b1_lines) + "\n")
 
     inc_lines = [
-        "/* Generated Bank-0 zero-flicker 29-scanline sidebar tab slices & 10px ASCII font */",
+        "/* Generated Bank-0 29-scanline sidebar tab slices & 10px ASCII font */",
         fmt_arr("S4_TAB_SLICES", tab_slices_flat),
         "",
         fmt_arr("S4_TAB_COL15", tab_col15_flat),

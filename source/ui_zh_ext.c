@@ -61,11 +61,11 @@ void s4_apply_palettes(void) __banked
 	}
 }
 
-/* Zero-glitch VBlank-locked LCD shutdown + 1x speed restore before game boot:
+/* VBlank-synchronized LCD shutdown + 1x speed restore before game boot:
    1. Wait for VBlank (LY=144), blank sprites & set all palettes to pure white,
    2. Scan 1 clean white frame so real GBC LCD liquid-crystal cells discharge evenly,
    3. Turn LCDC_REG off strictly at VBlank (LY=144),
-   4. Execute cpu_slow() ONLY while LCDC_REG == 0 (preventing STOP scanline tearing!),
+   4. Execute cpu_slow() strictly while LCDC_REG == 0,
    5. Disable interrupts after cpu_slow() (since GBDK cpu_slow() executes EI). */
 void s4_prepare_launch(void) __banked
 {
@@ -290,7 +290,7 @@ UINT8 s4_wide_text10(UINT8 slot, UINT8 x, const UINT8 *s, UINT8 x_limit) __banke
 }
 
 /* ============================================================================
-   Zero-Flicker In-Place Bottom-Bar 10px Compositors (y=130..139)
+   In-Place Bottom-Bar 10px Compositors (y=130..139)
    ========================================================================== */
 
 static void s4_bar_or_glyph(UINT8 *buf, UINT8 base_x, UINT8 ncols, UINT8 x, UINT8 bpr, const UINT8 *g)

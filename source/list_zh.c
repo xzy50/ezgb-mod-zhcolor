@@ -1,9 +1,9 @@
 /* ============================================================================
-   list_zh.c  -  Finalized Scheme 4 v4 8-Row Instant File & Recent Lists (Bank 5)
+   list_zh.c  -  CGB 8-Row High-Speed File & Recent Lists (Bank 5)
    - Dedicated RECENT_sram_bank (Bank 16): zero overwrite of Folder_sram_bank!
    - 3D Golden Star icon (kind=3) for starred games (no text star prefix)
    - Silky 1px/2-frame pixel marquee scroll -> 1.0s pause at final char -> reset
-   - VBlank-locked cursor & zero-flicker bottom bar updates across File & Recent
+   - VBlank-synchronized cursor & in-place bottom bar updates across File & Recent
    ========================================================================== */
 
 #include <gb/gb.h>

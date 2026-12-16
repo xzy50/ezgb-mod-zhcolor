@@ -1,5 +1,5 @@
 /* ============================================================================
-   sdlist.c  -  mod: Show_SD_list, with Finalized Scheme 4 3-Tab & High-Speed Flip
+   sdlist.c  -  mod: Show_SD_list, with Chinese CGB 3-Tab Shell & High-Speed Flip
    ========================================================================== */
 
 #include <gb/gb.h>

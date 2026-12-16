@@ -47,7 +47,7 @@ STRINGS = {
     "ZHS_FLAUNCH_TIP1": "开机按住 START",
     "ZHS_FLAUNCH_TIP2": "可取消自动快启",
 
-    # Boot RTC Restore Card (④-A Mode)
+    # Boot RTC Restore Card
     "ZHS_RTC_TITLE":    "时钟异常恢复",
     "ZHS_RTC_CHIP":     "芯片",
     "ZHS_RTC_SD":       "备份",
@@ -83,11 +83,12 @@ STRINGS = {
     "ZHS_CLK_TITLE":    "时钟校准设置",
     "ZHS_CLK_HINT1":    "左右选位 上下调整",
     "ZHS_ABT_TITLE":    "系统版本信息",
-    "ZHS_ABT_HW":       "硬件固件:",
-    "ZHS_ABT_KRN":      "界面主题:方案四改A",
-    "ZHS_ABT_FONT":     "系统字库:Fusion12",
-    "ZHS_ABT_SD_FULL":  "存储速率:高速模式",
-    "ZHS_ABT_SD_HALF":  "存储速率:兼容半速",
+    "ZHS_ABT_HW":       "硬件固件: ",
+    "ZHS_ABT_KRN":      "内核版本: v1.06c",
+    "ZHS_ABT_THEME":    "界面主题: 默认主题",
+    "ZHS_ABT_FONT":     "系统字库: Fusion12",
+    "ZHS_ABT_SD_FULL":  "存储速率: 高速模式",
+    "ZHS_ABT_SD_HALF":  "存储速率: 兼容半速",
 
     # Game Options Menu (rommenu)
     "ZHS_RM_START":     "开始游戏",

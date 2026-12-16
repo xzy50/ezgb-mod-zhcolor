@@ -1,5 +1,5 @@
 /* ============================================================================
-   s4_pages.c  -  Finalized Scheme 4 v5 Settings Tab, Clock Editor & Modal Cards
+   s4_pages.c  -  Chinese CGB Settings Tab, Clock Editor & Modal Cards
    Lives in Bank 4 alongside rommenu.c.
    ========================================================================== */
 
@@ -130,7 +130,7 @@ static void s4p_write_rtc(const UINT8 *dt)
 }
 
 /* ============================================================================
-   Modal Toast, Alert & Boot ④-A RTC / Save Cards inside Left Main Window
+   Modal Toast, Alert & Boot RTC / Save Cards inside Left Main Window
    ========================================================================== */
 
 static void s4p_center_line(UINT8 y, const UINT8 *s, UINT8 col)
@@ -360,7 +360,7 @@ void s4_boot_save_dialog(UINT32 save_blocks, UINT8 autosave) __banked
    Inline RTC Clock Editor & 5-Row System Info Card inside Left Main Window
    ========================================================================== */
 
-/* Zero-flicker atomic in-place clock field renderer (no erase-then-draw!) */
+/* Atomic in-place clock field renderer (direct VRAM tile update) */
 static void s4p_draw_clk_field(UINT8 x, UINT8 y, UINT16 val, UINT8 digits, UINT8 sel)
 {
 	char b[5];
@@ -535,7 +535,7 @@ static void s4p_clock_editor(void)
 	}
 }
 
-/* 5-Row System Version Info Card (Variant 2 / 改款二):
+/* 5-Row System Version Info Card (Default Theme):
      Row 1 (y=28): 硬件固件: FW5
      Row 2 (y=43): 内核版本: v1.06c
      Row 3 (y=58): 界面主题: 默认主题
@@ -580,7 +580,7 @@ static void s4p_about_card(void)
 }
 
 /* ============================================================================
-   Tab 2: Settings Main Loop (8 Visible Rows inside Scheme 4 Window)
+   Tab 2: Settings Main Loop (8 Visible Rows inside Left Main Window)
    ========================================================================== */
 
 static UINT8 s4p_get_autosave(void)

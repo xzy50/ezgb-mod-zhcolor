@@ -20,7 +20,7 @@
 | 第二代上游 | **Luke Esau — [lukesau/ezgb (`kernel/mod-1.06`)](https://github.com/lukesau/ezgb)**（Copyright © 2020–2026 Luke Esau） | `Apache-2.0 OR AGPL-3.0` | [`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0)、[`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0) & [`docs/UPSTREAM-mod-1.06-README.md`](docs/UPSTREAM-mod-1.06-README.md) |
 | 第三代定制 | **[xzy50/ezgb-mod-zhcolor](https://github.com/xzy50/ezgb-mod-zhcolor)**（Copyright © 2026 xzy50，AI 生成与交叉编译） | `Apache-2.0 OR AGPL-3.0` | [`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0) & [`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0) |
 
-依据 `Apache License 2.0` 第 4(b) 条声明：本项目对继承自 `stock-1.06` 与 `kernel/mod-1.06` 的多处源文件（包括 `source/main.c`、`source/sdlist.c`、`source/Bank_fun.c`、`source/RTC.c`、`source/ezcfg.c`、`source/setpage.c`、`source/rommenu.c`、`source/savemgr.c`、`source/msgbox.c`、`source/textview.c`、`source/UI.c`、`makefile`、`tools/make-dist.sh`）进行了修改，用于接入 CGB 全彩「默认主题」立体图形外壳、全套中文界面与 `Fusion12` 双字号字库渲染、`1px` 跑马灯、可打断快速翻页以及独立仓库构建支持。
+依据 `Apache License 2.0` 第 4(b) 条声明：本项目对继承自 `stock-1.06` 与 `kernel/mod-1.06` 的多处源文件（包括 `source/main.c`、`source/sdlist.c`、`source/Bank_fun.c`、`source/RTC.c`、`source/ezcfg.c`、`source/setpage.c`、`source/rommenu.c`、`source/savemgr.c`、`source/msgbox.c`、`source/textview.c`、`source/UI.c`、`makefile`）进行了修改，用于接入 CGB 全彩「默认主题」立体图形外壳、全套中文界面与 `Fusion12` 双字号字库渲染、`1px` 跑马灯、可打断快速翻页以及独立仓库构建支持。
 
 ## 3. 内置字体点阵组件声明
 
@@ -50,5 +50,6 @@
 ## 6. 不含固件刷写包与商业 ROM 及硬件兼容性免责声明
 
 - 本仓库及配套 Release 压缩包**不包含任何改写烧录卡内部 Flash / FPGA 的固件刷写镜像（如 `Update_FW*.gb`）**，亦**不包含任何商业游戏 ROM 或存档**。
+- 本项目为社区独立非官方开源项目，与 EZ-Flash 官方及任天堂（Nintendo）无任何隶属或授权关系；文中提及的 EZ-Flash、Game Boy、Game Boy Color 等名称均为其各自权利人的商标，仅用于说明软硬件适用范围。
 - 本内核主要面向刷写了社区彩色定制固件（上游已公开发布的 `lukesau/ezgb` `FW5-mod`，或基于上游 GitHub 仓库源码自行编译的 `FW6` 固件 Mod）的 GBC 彩色模式环境设计并测试通过；**在初代 GB / GBP 等黑白主机或官方原版未改 `FW5 / FW6` 固件导致的 DMG 四灰阶单倍速兼容模式下，不保证界面显示正常，亦不保证操作与滚动的流畅度**。
 - 本软件按“现状（AS IS）”提供，不附带任何明示或暗示担保；装卡前请备份原 `ezgb.dat` 与 `/SAVER` 存档目录，使用风险自负。

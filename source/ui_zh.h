@@ -1,5 +1,5 @@
 /* ============================================================================
-   ui_zh.h  -  Fusion Pixel (12px & 10px) + Finalized Scheme 4 v5 CGB UI Engine
+   ui_zh.h  -  Fusion Pixel (12px & 10px) + CGB Default Theme UI Engine
    ========================================================================== */
 #ifndef UI_ZH_H
 #define UI_ZH_H
@@ -48,7 +48,7 @@ void s4_put_px(UINT8 x, UINT8 y, UINT8 col) __banked;
 void s4_rounded_box(UINT8 x0, UINT8 y0, UINT8 x1, UINT8 y1, UINT8 border_col, UINT8 fill_col, UINT8 shadow_col) __banked;
 void s4_rmw_tile_xy(UINT8 tile_col, UINT8 y, UINT8 keep_mask, UINT8 p0, UINT8 p1) __banked;
 
-/* Finalized Scheme 4 v5 Shell, Dynamic Folder/Mode Bar, Capsule Header & Unified A/B Pills */
+/* CGB Default Theme Shell, Dynamic Folder/Mode Bar, Capsule Header & Unified A/B Pills */
 UINT8 s4_row_y(UINT8 row) __banked;
 void s4_draw_shell(UINT8 active_tab, UINT8 bar_mode, UINT16 idx, UINT16 total) __banked;
 void s4_prepare_list_shell(UINT8 active_tab, UINT8 bar_mode, UINT16 idx, UINT16 total) __banked;
@@ -64,7 +64,7 @@ void s4_set_cursor_xy(UINT8 x, UINT8 y) __banked;
 void s4_hide_cursor(void) __banked;
 void s4_show_loading_toast(void) __banked;
 
-/* Bank 1 zero-flicker bottom-bar 10px WRAM compositors (lbl MUST be in WRAM!) */
+/* Bank 1 in-place bottom-bar 10px WRAM compositors (lbl MUST be in WRAM!) */
 UINT8 s4_stage_bar_cnt_b(UINT16 idx, UINT16 total, UINT8 prev_cnt_x, UINT8 *buf70, UINT8 *out_col0, UINT8 *out_keep0) __banked;
 UINT8 s4_stage_bar_full_b(const UINT8 *lbl, UINT8 lbl_x, UINT16 idx, UINT16 total, UINT8 *buf140) __banked;
 

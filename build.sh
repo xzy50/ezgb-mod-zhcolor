@@ -13,8 +13,6 @@ cd "$HERE"
 if [ -z "${GBDK:-}" ]; then
     if [ -x "$HERE/tools/gbdk-2020-4.5.0/gbdk/bin/lcc" ]; then
         GBDK="$HERE/tools/gbdk-2020-4.5.0/gbdk"
-    elif [ -x "/home/spark/tools/gbdk/bin/lcc" ]; then
-        GBDK="/home/spark/tools/gbdk"
     elif command -v lcc >/dev/null 2>&1; then
         LCC_BIN=$(command -v lcc)
         GBDK=$(cd "$(dirname "$LCC_BIN")/.." && pwd)
