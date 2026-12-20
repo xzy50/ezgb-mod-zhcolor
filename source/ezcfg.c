@@ -84,6 +84,8 @@ UINT8 cfg_ui;				/* UI=: 0 is 8 or no key, 1 is 12, 2 is SLIM, 3 is EZF */
 UINT8 tags_hide;			/* CLEAN NAMES: 0 with TAGS= set to anything but 0 */
 UINT8 cfg_daily;			/* DAILYBACKUP=1 (savemgr.c) */
 UINT8 sgb_auto;				/* our stage1 handles the SGB: SGB BOOT shows AUTO */
+UINT8 fw_mod[2];			/* FW6 mod 1.2+: major, minor at $A408-$A409 */
+UINT8 fw_bad_load;			/* unversioned FW6: limit DMA runs to 32 sectors */
 UINT8 pick_rom;				/* the list is up for GAME: to take a game from (sdlist.c) */
 UINT8 tab_to_sd;				/* START on the SET tab: the SD tab is next, not HELP */
 UINT8 cfg_can_jump;			/* this console can start a game without the boot ROM */
@@ -1048,6 +1050,27 @@ static void launch_mode_set(void)
 	else launch_mode = cgb_mode ? 2U : 0U;
 }
 
+static void fw_detect(UINT8 ours)
+{
+	UINT8 v;
+
+	fw_mod[0] = info_get(0x408U);
+	fw_mod[1] = info_get(0x409U);
+	v = (UINT8)~(fw_mod[0] + fw_mod[1]);
+	if(!ours || !fw_mod[0] || (info_get(0x40AU) != v))
+	{
+		fw_mod[0] = 0U;
+		fw_mod[1] = 0U;
+		info_put(0x408U, 0U);
+	}
+	else info_put(0x40AU, (UINT8)~v);
+
+	hw_set_page(A000Address_read_FPGA_ver);
+	v = HW_WINDOW_REG;
+	hw_set_page(A000Address_TF);
+	fw_bad_load = ((v == 6U) && !fw_mod[0]) ? 1U : 0U;
+}
+
 static void console_detect(void)
 {
 	static const UINT8 dmg_regs[8] = {0xB0U, 0x01U, 0x13U, 0x00U, 0xD8U, 0x00U, 0x4DU, 0x01U};
@@ -1064,7 +1087,9 @@ static void console_detect(void)
 	memcpy(boot_regs, cgb_mode ? cgb_regs : dmg_regs, 8U);
 
 	m = info_get(0x413U);
-	if((info_get(0x412U) == 'S') && ((m == 'B') || (m == 'N')))
+	i = ((info_get(0x412U) == 'S') && ((m == 'B') || (m == 'N'))) ? 1U : 0U;
+	fw_detect(i);
+	if(i)
 	{
 		no_dmg = 1U;			/* a stage1 from before the registers could be on an SGB */
 		for(i = 0U; i < 8U; i++) rec[i] = info_get((UINT16)(0x428U + i));

@@ -26,8 +26,8 @@ GBDK=/path/to/gbdk ./build.sh --both
 ```
 
 确认输出：
-- `release/zh/ezgb.dat`：`524288` 字节（`32 × 16384`），SHA-256 为 `947b5056f7030db247aea2ad165db414e78b6020c9cf8a52dab65e0ea0a5d669`；
-- `release/en/ezgb.dat`：`262144` 字节（`16 × 16384`），SHA-256 为 `a72fc9440b0fb0b0ee5192d9986c4157b48a6178e17a6cdce11a1071ccb55a96`。
+- `release/zh/ezgb.dat`：`524288` 字节（`32 × 16384`），SHA-256 为 `3447e9a4a16976b04df96bfeb88f80df4908d60d9b014e5a267ba498eed0e324`；
+- `release/en/ezgb.dat`：`262144` 字节（`16 × 16384`），SHA-256 为 `c3f2badd02b108a1b2817c84b9fc33fab645522a45b992e652338e9a63d101c5`。
 
 ## 3. 上传 GitHub Release
 

@@ -47,6 +47,7 @@ extern UINT8 pop_idx;
 #define SEL_PAPER	BLACK
 #endif
 extern UINT8 cfg_rtcsd, cfg_bootrom, cfg_theme, cfg_ui, cfg_sgb, cgb_mode, tags_hide, cfg_daily, sgb_auto, custom_ok, cfg_can_jump;
+extern UINT8 fw_mod[2], fw_bad_load;
 extern char cfg_flaunch[FLAUNCH_MAX + 1U];
 #define THEMES		8U
 #define CFG_BOOTROM	0U

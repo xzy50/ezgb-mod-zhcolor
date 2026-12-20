@@ -545,7 +545,7 @@ static void s4p_clock_editor(void)
 static void s4p_about_card(void)
 {
 	UINT8 fw, wkd, keys;
-	char fw_s[8];
+	char fw_s[12];
 	UINT8 p = 0U;
 
 	fw = s4p_fw_ver();
@@ -557,6 +557,21 @@ static void s4p_about_card(void)
 	fw_s[p++] = 'W';
 	if (fw >= 10U) fw_s[p++] = (char)('0' + (UINT8)(fw / 10U));
 	fw_s[p++] = (char)('0' + (UINT8)(fw % 10U));
+	if (fw_mod[0] && fw_mod[0] < 10U && fw_mod[1] < 10U)
+	{
+		fw_s[p++] = '-';
+		fw_s[p++] = 'M';
+		fw_s[p++] = (char)('0' + fw_mod[0]);
+		fw_s[p++] = '.';
+		fw_s[p++] = (char)('0' + fw_mod[1]);
+	}
+	else if (sgb_auto)
+	{
+		fw_s[p++] = '-';
+		fw_s[p++] = 'M';
+		fw_s[p++] = 'O';
+		fw_s[p++] = 'D';
+	}
 	fw_s[p] = 0;
 
 	s4_wide_begin(7U);
